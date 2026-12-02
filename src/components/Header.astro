@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { NAV } from '../lib/site';
+import { getNav } from '../lib/site';
 import { getPhoto } from '../lib/photos';
 import type { getSettings } from '../lib/site';
 
@@ -10,6 +10,7 @@ interface Props {
 
 const { settings } = Astro.props;
 const path = Astro.url.pathname;
+const NAV = getNav(settings);
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 const logo = settings.logo ? getPhoto(settings.logo) : undefined;
 ---
@@ -58,13 +59,23 @@ const logo = settings.logo ? getPhoto(settings.logo) : undefined;
               </li>
             ) : (
               <li>
-                <a
-                  class:list={['top', { active: isActive(item.href) }]}
-                  href={item.href}
-                  aria-current={isActive(item.href) ? 'page' : undefined}
-                >
-                  {item.label}
-                </a>
+                {item.external ? (
+                  <a class="top" href={item.href} target="_blank" rel="noopener">
+                    {item.label}
+                    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                      <path d="M5 2H2v8h8V7M7 2h3v3M10 2L5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                    <span class="visually-hidden">(opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <a
+                    class:list={['top', { active: isActive(item.href) }]}
+                    href={item.href}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                )}
               </li>
             ),
           )
@@ -220,6 +231,7 @@ const logo = settings.logo ? getPhoto(settings.logo) : undefined;
     letter-spacing: 0.05em;
     text-decoration: none;
     padding: 12px 4px;
+    white-space: nowrap;
     cursor: pointer;
   }
 
@@ -256,8 +268,9 @@ const logo = settings.logo ? getPhoto(settings.logo) : undefined;
     font-weight: 700;
   }
 
-  /* Phones and small tablets: menu opens below the bar */
-  @media (max-width: 899px) {
+  /* Phones and tablets: menu opens below the bar. The full menu needs about
+     1100px across, so narrower screens use the Menu button. */
+  @media (max-width: 1099px) {
     .nav {
       display: none;
       position: absolute;
@@ -285,7 +298,7 @@ const logo = settings.logo ? getPhoto(settings.logo) : undefined;
   }
 
   /* Larger screens: menu across the bar with dropdowns */
-  @media (min-width: 900px) {
+  @media (min-width: 1100px) {
     .menu-toggle {
       display: none;
     }

@@ -1,5 +1,5 @@
 ---
-import { NAV, type getSettings } from '../lib/site';
+import { getNav, type getSettings } from '../lib/site';
 
 interface Props {
   settings: Awaited<ReturnType<typeof getSettings>>;
@@ -7,6 +7,7 @@ interface Props {
 
 const { settings } = Astro.props;
 const year = new Date().getFullYear();
+const NAV = getNav(settings);
 // Footer columns follow the main menu: one column per dropdown, plus the
 // single links gathered under "Explore".
 const groups = [
@@ -30,7 +31,14 @@ const groups = [
             <ul>
               {g.links.map((l) => (
                 <li>
-                  <a href={l.href}>{l.label}</a>
+                  {l.external ? (
+                    <a href={l.href} target="_blank" rel="noopener">
+                      {l.label}
+                      <span class="visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    <a href={l.href}>{l.label}</a>
+                  )}
                 </li>
               ))}
             </ul>

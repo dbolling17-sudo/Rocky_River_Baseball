@@ -50,6 +50,13 @@ boosterClub:
     through varsity and raises the funds that cover program expenses the
     school system does not.
 
+# Online spirit gear store. Shown as "Team Store" in the menu and footer and as a
+# Home page Quick Link; it opens in a new tab. Delete these lines to hide it.
+teamStore:
+  label: Team Store
+  url: https://bsnteamsports.com/shop/cXxWKZbzvZ
+  blurb: Shirts, hats and spirit gear from BSN Sports
+
 values:
   - name: Preparation
     text: We earn confidence through how we work before the game starts.
