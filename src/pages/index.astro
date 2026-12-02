@@ -37,7 +37,7 @@ const news = (await getCollection('news', ({ data }) => !data.draft))
 
 const highlights = (await getHighlights()).slice(0, 2);
 
-const quickLinks = [
+const quickLinks: { label: string; href: string; text: string; external?: boolean }[] = [
   { label: 'Full calendar', href: '/calendar/', text: 'Workouts, team events and games' },
   { label: 'Add to my calendar', href: '/subscribe/', text: 'Schedule changes update on your phone' },
   { label: 'Roster', href: '/roster/', text: 'Varsity, JV and Freshman' },
@@ -45,6 +45,15 @@ const quickLinks = [
   { label: 'Youth & Community', href: '/youth/', text: 'Camps, clinics and giving back' },
   { label: 'Contact', href: '/contact/', text: 'Questions for the coaching staff' },
 ];
+// Team Store (settings.yaml) goes right after the roster and coaches cards.
+if (settings.teamStore) {
+  quickLinks.splice(4, 0, {
+    label: settings.teamStore.label,
+    href: settings.teamStore.url,
+    text: settings.teamStore.blurb,
+    external: true,
+  });
+}
 ---
 
 <Base>
@@ -192,8 +201,16 @@ const quickLinks = [
       {
         quickLinks.map((l) => (
           <li>
-            <a class="card card-lift" href={l.href}>
-              <strong>{l.label}</strong>
+            <a
+              class="card card-lift"
+              href={l.href}
+              target={l.external ? '_blank' : undefined}
+              rel={l.external ? 'noopener' : undefined}
+            >
+              <strong>
+                {l.label}
+                {l.external && <span class="visually-hidden"> (opens in a new tab)</span>}
+              </strong>
               <span class="muted">{l.text}</span>
             </a>
           </li>

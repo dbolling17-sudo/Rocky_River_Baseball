@@ -13,6 +13,7 @@ how each common update is done, so every future session does it the same way.
 | "Cancel Thursday's workout" | `cancelled: true` on that event (it stays visible, struck through) |
 | "We beat Lakewood 7-4" | `result: W` and `score: "7-4"` on that game |
 | "Post this announcement..." | New file in `src/content/news/` |
+| "Change the team store link" | `teamStore` in `src/data/settings.yaml` (menu, footer and home Quick Links all update; delete it to hide the store) |
 | "Change the banner at the top" | `announcement` in `src/data/settings.yaml` (delete it to hide the banner) |
 | "Here's the varsity roster" | `src/data/rosters/2027.yaml` |
 | "Add a sponsor" | `src/data/sponsors.yaml`, logo in `src/assets/photos/sponsors/` |

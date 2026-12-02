@@ -6,9 +6,10 @@ export async function getSettings() {
   return entry.data;
 }
 
-export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
+export type NavLink = { label: string; href: string; external?: boolean };
+export type NavItem = NavLink & { children?: NavLink[] };
 
-export const NAV: NavItem[] = [
+const BASE_NAV: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Calendar', href: '/calendar/' },
   {
@@ -41,3 +42,15 @@ export const NAV: NavItem[] = [
   },
   { label: 'Contact', href: '/contact/' },
 ];
+
+/**
+ * The main menu. The Team Store link comes from settings.yaml (teamStore) and
+ * sits just before Contact; it opens the outside store in a new tab.
+ */
+export function getNav(settings: Awaited<ReturnType<typeof getSettings>>): NavItem[] {
+  const store = settings.teamStore;
+  if (!store) return BASE_NAV;
+  const nav = [...BASE_NAV];
+  nav.splice(nav.length - 1, 0, { label: store.label, href: store.url, external: true });
+  return nav;
+}
