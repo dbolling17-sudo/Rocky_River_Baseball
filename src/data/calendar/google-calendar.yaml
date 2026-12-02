@@ -107,6 +107,13 @@
   title: Weight Room Training - RR
   location: Rocky River High School, 20951 Detroit Rd, Rocky River, OH 44116, USA
   season: 2026-27
+- date: 2026-12-05
+  time: 10:00 AM
+  endTime: 11:30 AM
+  type: workout
+  title: Open Cage - MLTC
+  location: Minor League Training Center, 3881 W 150th St, Cleveland, OH 44111, USA
+  season: 2026-27
 - date: 2026-12-08
   time: 5:00 PM
   endTime: 6:00 PM
@@ -135,6 +142,13 @@
   title: Weight Room Training - RR
   location: Rocky River High School, 20951 Detroit Rd, Rocky River, OH 44116, USA
   season: 2026-27
+- date: 2026-12-12
+  time: 10:00 AM
+  endTime: 11:30 AM
+  type: workout
+  title: Open Cage - MLTC
+  location: Minor League Training Center, 3881 W 150th St, Cleveland, OH 44111, USA
+  season: 2026-27
 - date: 2026-12-15
   time: 5:00 PM
   endTime: 6:00 PM
@@ -162,6 +176,13 @@
   type: workout
   title: Weight Room Training - RR
   location: Rocky River High School, 20951 Detroit Rd, Rocky River, OH 44116, USA
+  season: 2026-27
+- date: 2026-12-19
+  time: 10:00 AM
+  endTime: 11:30 AM
+  type: workout
+  title: Open Cage - MLTC
+  location: Minor League Training Center, 3881 W 150th St, Cleveland, OH 44111, USA
   season: 2026-27
 - date: 2027-01-05
   time: 5:00 PM
@@ -269,10 +290,12 @@
   homeAway: away
   notes: Game time TBD.
   season: 2026-27
-- date: 2027-03-26
+- date: 2027-03-27
+  time: 3:00 PM
+  endTime: 6:00 PM
   type: game
-  title: Prep Baseball Ohio Highschool Kickoff
-  opponent: Prep Baseball Ohio Highschool Kickoff
+  title: vs Carrolton
+  opponent: Carrolton
   homeAway: home
   location: Jennings Sports Park, 5412 Piatt Rd, Lewis Center, OH 43035, USA
   notes: Game time TBD.
