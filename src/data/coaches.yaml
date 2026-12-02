@@ -1,15 +1,23 @@
 # Coaching staff, in the order they should appear.
+# The first coach is featured at the top of the Coaches page (the head coach).
 # Add a "bio:" line under any coach to show a short bio, and "photo:" for a headshot.
+# 2027 staff list from Coach Bolling, 2026-12-02.
 
 - name: Devon Bolling
   title: Head Coach
   email: bolling.devon@rrcs.org
   bio: "[Coach Bolling's bio to be provided: playing and coaching background, years at Rocky River.]"
 
+- name: Alex Ulloa
+  title: JV Head Coach
+
 - name: Todd Moyer
   title: Assistant Coach
 
 - name: Bobby Mullin
+  title: Assistant Coach
+
+- name: Jonathan Sprowls
   title: Assistant Coach
 
 - name: Mike Mackow
@@ -18,10 +26,7 @@
 - name: Max Barrow
   title: Assistant Coach
 
-- name: Jonathan Sprowls
-  title: Assistant Coach
-
-- name: Christian Stanziano
+- name: Luke Wnukowski
   title: Assistant Coach
 
 - name: Dakota Rodriguez
