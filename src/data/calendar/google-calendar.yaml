@@ -448,7 +448,7 @@
   location: The Bus Yard at Rocky River High School, 20951 Detroit Road, Rocky River, OH 44116
   notes: Game time TBD.
   season: 2026-27
-- date: 2027-04-28
+- date: 2027-04-29
   time: 5:00 PM
   endTime: 7:30 PM
   type: game
@@ -476,6 +476,8 @@
   homeAway: away
   season: 2026-27
 - date: 2027-05-01
+  time: 1:00 PM
+  endTime: 3:00 PM
   type: game
   title: "@ Avon Lake"
   opponent: Avon Lake
