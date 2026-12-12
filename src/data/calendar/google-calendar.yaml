@@ -537,6 +537,23 @@
   homeAway: away
   notes: Game time TBD.
   season: 2026-27
+- date: 2027-05-08
+  time: 11:00 AM
+  endTime: 12:30 PM
+  type: game
+  title: "@ St. Edwards (Frosh)"
+  opponent: St. Edwards (Frosh)
+  homeAway: away
+  season: 2026-27
+- date: 2027-05-08
+  time: 11:00 AM
+  endTime: 12:30 PM
+  type: game
+  title: St. Edwards (JV)
+  opponent: St. Edwards (JV)
+  homeAway: home
+  level: JV
+  season: 2026-27
 - date: 2027-05-10
   time: 5:00 PM
   endTime: 7:30 PM
@@ -581,4 +598,21 @@
   level: JV
   opponent: Elyria (JV & Varsity)
   homeAway: away
+  season: 2026-27
+- date: 2027-05-18
+  time: 5:00 PM
+  endTime: 7:00 PM
+  type: game
+  title: "@ St. Edwards (JV)"
+  level: JV
+  opponent: St. Edwards (JV)
+  homeAway: away
+  season: 2026-27
+- date: 2027-05-18
+  time: 5:00 PM
+  endTime: 7:30 PM
+  type: game
+  title: St. Edwards (Frosh)
+  opponent: St. Edwards (Frosh)
+  homeAway: home
   season: 2026-27
