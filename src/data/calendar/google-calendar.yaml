@@ -343,6 +343,15 @@
   opponent: Benedictine
   homeAway: home
   season: 2026-27
+- date: 2027-04-09
+  time: 5:00 PM
+  endTime: 7:00 PM
+  type: game
+  title: St. Ignatius (JV)
+  opponent: St. Ignatius (JV)
+  homeAway: home
+  level: JV
+  season: 2026-27
 - date: 2027-04-10
   time: 11:00 AM
   endTime: 1:30 PM
@@ -583,12 +592,23 @@
   homeAway: away
   season: 2026-27
 - date: 2027-05-14
+  time: 5:00 PM
+  endTime: 7:30 PM
   type: game
   title: "@ Avon (Varsity Only)"
   level: Varsity
   opponent: Avon (Varsity Only)
   homeAway: away
   notes: Game time TBD.
+  season: 2026-27
+- date: 2027-05-14
+  time: 5:00 PM
+  endTime: 7:30 PM
+  type: game
+  title: "@ St. Ignatius (JV)"
+  level: JV
+  opponent: St. Ignatius (JV)
+  homeAway: away
   season: 2026-27
 - date: 2027-05-17
   time: 5:00 PM
