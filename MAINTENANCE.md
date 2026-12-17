@@ -135,3 +135,12 @@ Outlook signature settings; the page has step-by-step instructions.
 - To change the wording, edit the block between `SIGNATURE START` and `SIGNATURE END` in
   `public/email/signature.html` (or ask Claude). The cell number is on its own line under the website and email.
 - To redraw the icons: `node tools/make-email-signature-images.cjs`.
+
+## Printable and social-media schedules (/schedule/)
+
+The /schedule/ page shows the 2027 varsity schedule graphic and links to three downloads in
+`public/schedules/`: the varsity image (JPG), the varsity PDF and the all-levels master schedule PDF.
+These files are snapshots, not live: when games change in Google Calendar, ask Claude to rebuild
+them. The build scripts live in the project's shared folder (`schedule/make-schedule-pdf.py` and
+`schedule/make-varsity-social.py`); copy the new files over the ones in `public/schedules/` with
+the same names so the links keep working.
