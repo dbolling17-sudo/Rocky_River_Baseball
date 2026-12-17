@@ -1,0 +1,96 @@
+---
+// 2027 season schedule downloads: the varsity graphic (also used on social media),
+// a printable varsity PDF and the all-levels master schedule PDF.
+// These are snapshots: replace the files in public/schedules/ when the schedule
+// changes (Claude rebuilds them from the team Google Calendar; see MAINTENANCE.md).
+// The live, always-current schedule is the Calendar page.
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const files = [
+  { href: '/schedules/2027-varsity-schedule.pdf', label: 'Varsity schedule (PDF)', text: 'Printable, one page' },
+  { href: '/schedules/2027-varsity-schedule.jpg', label: 'Varsity schedule (image)', text: 'Save it or share it on social media' },
+  { href: '/schedules/2027-master-schedule.pdf', label: 'Master schedule, all levels (PDF)', text: 'Varsity, JV, JV(B) and Freshman on one page' },
+];
+---
+
+<Base title="2027 Varsity Schedule" description="The 2027 Rocky River Pirates varsity baseball schedule, with printable PDFs for every level.">
+  <PageHeader title="2027 Varsity Schedule" intro="Every varsity game for the 2027 season. Home games are at The Bus Yard." />
+
+  <div class="container section layout">
+    <figure class="graphic">
+      <img
+        src="/schedules/2027-varsity-schedule.jpg"
+        width="1080"
+        height="1350"
+        alt="2027 Rocky River varsity baseball schedule. The full game list is also in the Varsity schedule PDF and on the Calendar page."
+        decoding="async"
+      />
+    </figure>
+
+    <div class="side">
+      <h2>Download</h2>
+      <ul class="downloads">
+        {files.map((f) => (
+          <li>
+            <a class="card dl" href={f.href} download>
+              <strong>{f.label}</strong>
+              <span class="muted">{f.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="muted note">
+        Dates and times can change. The <a href="/calendar/">Calendar</a> is always up to date, and you
+        can <a href="/subscribe/">add it to your phone</a> to get changes automatically.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .layout {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+  .graphic {
+    margin: 0;
+  }
+  .graphic img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+  }
+  .side h2 {
+    margin-top: 0;
+  }
+  .downloads {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .dl {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    text-decoration: none;
+    color: inherit;
+    border-left: 4px solid var(--maroon);
+    padding: 0.9rem 1.1rem;
+  }
+  .dl:hover strong,
+  .dl:focus-visible strong {
+    color: var(--maroon);
+    text-decoration: underline;
+  }
+</style>
